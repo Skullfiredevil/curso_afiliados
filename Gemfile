@@ -56,7 +56,7 @@ gem "thruster", require: false
 gem "image_processing", "~> 1.2"
 
 group :production do
-  gem "sqlite3", "~> 1.4"
+  gem "sqlite3", "~> 2.9"
 end
 
 group :development, :test do
