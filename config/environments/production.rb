@@ -3,6 +3,10 @@ require "active_support/core_ext/integer/time"
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
+  # Allow build-time asset precompile with a dummy key when SECRET_KEY_BASE is not set.
+  # At runtime, provide SECRET_KEY_BASE via environment variable.
+  config.secret_key_base = ENV["SECRET_KEY_BASE"] || ENV["SECRET_KEY_BASE_DUMMY"]
+
   # Code is not reloaded between requests.
   config.enable_reloading = false
 
