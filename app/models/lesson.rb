@@ -1,4 +1,7 @@
 class Lesson < ApplicationRecord
+  require 'stringio'
+  require Rails.root.join('lib/lesson_content_generator')
+
   belongs_to :course_module
   has_one_attached :attachment
   
@@ -27,6 +30,29 @@ class Lesson < ApplicationRecord
     else
       "Contúdo não disponível"
     end
+  end
+
+  # Ensure a lesson has an attached text content; helpful for environments seeded without files
+  def ensure_attachment!
+    return if attachment.attached?
+
+    course_idx = Course.order(:created_at).pluck(:id).index(course.id)
+    module_idx = course.course_modules.order(:position).pluck(:id).index(course_module.id)
+    lesson_idx = course_module.lessons.order(:position).pluck(:id).index(id)
+
+    generated = begin
+      LessonContentGenerator.generate_lesson_content(course_idx, module_idx, lesson_idx)
+    rescue StandardError
+      nil
+    end
+
+    content = generated.presence || "Conteúdo ainda não disponível. Em breve adicionaremos o material desta aula."
+
+    attachment.attach(
+      io: StringIO.new(content),
+      filename: "#{title.parameterize}.txt",
+      content_type: 'text/plain'
+    )
   end
   
   private

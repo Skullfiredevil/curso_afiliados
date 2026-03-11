@@ -4,6 +4,7 @@ class Aluno::LessonsController < ApplicationController
   before_action :check_access
   
   def show
+    @lesson.ensure_attachment!
     @lesson_progress = current_user.lesson_progress_for(@lesson)
     
     # Get purchase transaction for refund info
@@ -15,11 +16,15 @@ class Aluno::LessonsController < ApplicationController
     } : {}
     
     # Calculate progress data for sidebar
-    @completed_lessons_count = current_user.lesson_progresses.where(completed: true).joins(:lesson).where(lessons: { course: @course }).count
+    @completed_lessons_count = current_user.lesson_progresses
+      .where(completed: true)
+      .joins(lesson: :course_module)
+      .where(course_modules: { course_id: @course.id })
+      .count
     @course_progress_percentage = (@completed_lessons_count.to_f / @course.lessons.count * 100).round(1)
     
     # Get next lessons (up to 5)
-    @next_lessons = @course.lessons.where('position > ?', @lesson.position).ordered.limit(5)
+    @next_lessons = @course.lessons.where('lessons.position > ?', @lesson.position).ordered.limit(5)
   end
   
   def complete
@@ -37,7 +42,7 @@ class Aluno::LessonsController < ApplicationController
   
   def set_course_and_lesson
     @course = Course.active.includes(:lessons, :course_modules, :instrutor).find_by!(slug: params[:course_id])
-    @lesson = @course.lessons.includes(:course_module).find(params[:id])
+    @lesson = @course.lessons.includes(:course_module).friendly.find(params[:id])
     @enrollment = current_user.enrollments.find_by!(course: @course)
   end
   
