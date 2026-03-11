@@ -5,8 +5,13 @@ class Admin::CouponsController < ApplicationController
   
   def index
     @coupons = Coupon.order(created_at: :desc)
-    @q = @coupons.ransack(params[:q])
-    @paginated_coupons = @q.result(distinct: true).page(params[:page]).per(20)
+
+    if params[:q].present?
+      query = "%#{params[:q]}%"
+      @coupons = @coupons.where("coupons.code ILIKE :q OR coupons.discount_type ILIKE :q", q: query)
+    end
+
+    @paginated_coupons = @coupons.respond_to?(:page) ? @coupons.page(params[:page]).per(20) : @coupons
   end
   
   def show
