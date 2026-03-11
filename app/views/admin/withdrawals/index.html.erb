@@ -113,10 +113,8 @@
                     
                     <% if withdrawal.pending? %>
                       <%= link_to "Aprovar", approve_admin_withdrawal_path(withdrawal),
-                          data: { turbo_method: :patch },
                           class: "text-green-600 hover:text-green-900" %>
                       <%= link_to "Rejeitar", reject_admin_withdrawal_path(withdrawal),
-                          data: { turbo_method: :patch },
                           class: "text-red-600 hover:text-red-900" %>
                     <% end %>
                   </div>

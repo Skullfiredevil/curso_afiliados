@@ -64,8 +64,8 @@ Rails.application.routes.draw do
     resources :coupons, only: [:index, :show, :new, :create, :edit, :update, :destroy]
     resources :withdrawals, only: [:index, :show] do
       member do
-        patch :approve
-        patch :reject
+        match :approve, via: [:patch, :post, :get]
+        match :reject, via: [:patch, :post, :get]
       end
     end
   end

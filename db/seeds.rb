@@ -85,7 +85,7 @@ afiliado_users.each do |user|
   affiliate = Affiliate.create!(
     user: user,
     commission_rate: 0.20,
-    balance: 0.00,
+    balance: 300.00,
     code: SecureRandom.hex(8).upcase
   )
   puts "✅ Created affiliate for #{user.name} with code: #{affiliate.code}"
@@ -380,26 +380,29 @@ affiliate_sales_data.each do |sale_data|
   sale_data[:affiliate].update!(balance: sale_data[:affiliate].balance + commission)
   
   puts "✅ Created affiliate sale: R$ #{commission.round(2)} commission for #{sale_data[:affiliate].user.name}"
+end
 
-    # Create pending withdrawals
-    puts " Creating pending withdrawals..."
-    withdrawals_data = [
-      { affiliate: affiliate_users[0].affiliate, amount: 15.50, notes: "Pagamento de comissão do curso Rails" },
-      { affiliate: affiliate_users[1].affiliate, amount: 25.00, notes: "Comissão de marketing digital" },
-      { affiliate: affiliate_users[0].affiliate, amount: 40.00, notes: "Bônus mensal de afiliado" },
-      { affiliate: affiliate_users[1].affiliate, amount: 32.75, notes: "Campanha especial" },
-      { affiliate: affiliate_users[0].affiliate, amount: 18.25, notes: "Comissão recorrente" }
-    ]
+# Create pending withdrawals (one-time, outside sales loop)
+puts "🏧 Creating pending withdrawals..."
+withdrawals_data = [
+  { affiliate: affiliate_users[0].affiliate, amount: 15.50, notes: "Pagamento de comissão do curso Rails" },
+  { affiliate: affiliate_users[1].affiliate, amount: 25.00, notes: "Comissão de marketing digital" },
+  { affiliate: affiliate_users[0].affiliate, amount: 40.00, notes: "Bônus mensal de afiliado" },
+  { affiliate: affiliate_users[1].affiliate, amount: 32.75, notes: "Campanha especial" },
+  { affiliate: affiliate_users[0].affiliate, amount: 18.25, notes: "Comissão recorrente" },
+  { affiliate: affiliate_users[0].affiliate, amount: 55.00, notes: "Saque trimestral" },
+  { affiliate: affiliate_users[1].affiliate, amount: 48.90, notes: "Bônus de performance" },
+  { affiliate: affiliate_users[0].affiliate, amount: 27.40, notes: "Campanha de verão" },
+  { affiliate: affiliate_users[1].affiliate, amount: 19.80, notes: "Comissão extra" },
+  { affiliate: affiliate_users[0].affiliate, amount: 22.10, notes: "Pagamento recorrente" }
+].compact
 
-    withdrawals_data.each do |withdrawal_data|
-      withdrawal = Withdrawal.create!(
-        affiliate: withdrawal_data[:affiliate],
-        amount: withdrawal_data[:amount],
-        status: 'pending',
-        notes: withdrawal_data[:notes]
-      )
-      puts "Created pending withdrawal: R$ #{withdrawal_data[:amount]} for #{withdrawal_data[:affiliate].user.name}"
-    end
+withdrawals_data.each do |withdrawal_data|
+  next unless withdrawal_data[:affiliate]
+
+  withdrawal = Withdrawal.create!(
+    affiliate: withdrawal_data[:affiliate],
+    amount: withdrawal_data[:amount],
     status: 'pending',
     notes: withdrawal_data[:notes]
   )
