@@ -1,4 +1,5 @@
 class Coupon < ApplicationRecord
+  has_many :enrollments, dependent: :nullify
   validates :code, presence: true, uniqueness: true
   validates :discount_type, presence: true, inclusion: { in: %w[percentage fixed] }
   validates :discount_value, presence: true, numericality: { greater_than: 0 }

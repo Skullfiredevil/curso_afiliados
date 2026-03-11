@@ -15,8 +15,9 @@ Rails.application.routes.draw do
     end
     resources :withdrawals, only: [:index, :show] do
       member do
-        patch :approve
-        patch :reject
+        match :approve, via: [:patch, :post, :get]
+        match :reject, via: [:patch, :post, :get]
+        match :process, action: :process_withdrawal, via: [:patch, :post, :get]
       end
     end
   end

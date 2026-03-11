@@ -1,0 +1,56 @@
+<div class="max-w-3xl mx-auto px-4 py-6 space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold text-gray-900">Novo cupom</h1>
+      <p class="text-sm text-gray-600">Crie um novo cupom de desconto.</p>
+    </div>
+    <%= link_to "Voltar", admin_coupons_path, class: "text-sm text-blue-600 hover:text-blue-800" %>
+  </div>
+
+  <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
+    <%= form_with model: [:admin, @coupon], local: true do |f| %>
+      <% if @coupon.errors.any? %>
+        <div class="mb-4 rounded-md bg-red-50 p-4">
+          <h2 class="text-sm font-semibold text-red-800">Por favor corrija os erros abaixo:</h2>
+          <ul class="mt-2 text-sm text-red-700 space-y-1">
+            <% @coupon.errors.full_messages.each do |msg| %>
+              <li>• <%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <%= f.label :code, "Código", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.text_field :code, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+        </div>
+        <div>
+          <%= f.label :discount_type, "Tipo de desconto", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.select :discount_type, [["Percentual", "percentage"], ["Valor fixo", "fixed"]], {}, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+        </div>
+        <div>
+          <%= f.label :discount_value, "Valor do desconto", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.number_field :discount_value, step: 0.01, min: 0, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+        </div>
+        <div>
+          <%= f.label :minimum_amount, "Valor mínimo", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.number_field :minimum_amount, step: 0.01, min: 0, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+        </div>
+        <div>
+          <%= f.label :usage_limit, "Limite de uso", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.number_field :usage_limit, step: 1, min: 1, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+        </div>
+        <div>
+          <%= f.label :expires_at, "Expira em", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.datetime_local_field :expires_at, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end space-x-3">
+        <%= link_to "Cancelar", admin_coupons_path, class: "inline-flex items-center px-4 py-2 rounded-md border border-gray-300 text-gray-700 hover:bg-gray-50" %>
+        <%= f.submit "Criar", class: "inline-flex items-center px-4 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700" %>
+      </div>
+    <% end %>
+  </div>
+</div>

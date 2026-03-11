@@ -380,19 +380,26 @@ affiliate_sales_data.each do |sale_data|
   sale_data[:affiliate].update!(balance: sale_data[:affiliate].balance + commission)
   
   puts "✅ Created affiliate sale: R$ #{commission.round(2)} commission for #{sale_data[:affiliate].user.name}"
-end
 
-# Create pending withdrawals
-puts "💳 Creating pending withdrawals..."
-withdrawals_data = [
-  { affiliate: affiliate_users[0].affiliate, amount: 25.00, notes: 'Saque mensal de comissões' },
-  { affiliate: affiliate_users[1].affiliate, amount: 15.50, notes: 'Saque parcial para teste' }
-]
+    # Create pending withdrawals
+    puts " Creating pending withdrawals..."
+    withdrawals_data = [
+      { affiliate: affiliate_users[0].affiliate, amount: 15.50, notes: "Pagamento de comissão do curso Rails" },
+      { affiliate: affiliate_users[1].affiliate, amount: 25.00, notes: "Comissão de marketing digital" },
+      { affiliate: affiliate_users[0].affiliate, amount: 40.00, notes: "Bônus mensal de afiliado" },
+      { affiliate: affiliate_users[1].affiliate, amount: 32.75, notes: "Campanha especial" },
+      { affiliate: affiliate_users[0].affiliate, amount: 18.25, notes: "Comissão recorrente" }
+    ]
 
-withdrawals_data.each do |withdrawal_data|
-  withdrawal = Withdrawal.create!(
-    affiliate: withdrawal_data[:affiliate],
-    amount: withdrawal_data[:amount],
+    withdrawals_data.each do |withdrawal_data|
+      withdrawal = Withdrawal.create!(
+        affiliate: withdrawal_data[:affiliate],
+        amount: withdrawal_data[:amount],
+        status: 'pending',
+        notes: withdrawal_data[:notes]
+      )
+      puts "Created pending withdrawal: R$ #{withdrawal_data[:amount]} for #{withdrawal_data[:affiliate].user.name}"
+    end
     status: 'pending',
     notes: withdrawal_data[:notes]
   )

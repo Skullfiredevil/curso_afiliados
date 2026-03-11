@@ -34,7 +34,7 @@ class Admin::WithdrawalsController < ApplicationController
     redirect_to admin_withdrawal_path(@withdrawal), alert: 'Saque rejeitado.'
   end
   
-  def process
+  def process_withdrawal
     @withdrawal = Withdrawal.find(params[:id])
     
     ActiveRecord::Base.transaction do

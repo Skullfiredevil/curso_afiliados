@@ -15,7 +15,7 @@ class Admin::CouponsController < ApplicationController
   end
   
   def show
-    @coupon_usage = @coupon.enrollments.includes(:user).recent.limit(10)
+    @coupon_usage = @coupon.enrollments.includes(:user).order(created_at: :desc).limit(10)
   end
   
   def new
