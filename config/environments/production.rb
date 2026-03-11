@@ -5,7 +5,8 @@ Rails.application.configure do
 
   # Allow build-time asset precompile with a dummy key when SECRET_KEY_BASE is not set.
   # At runtime, provide SECRET_KEY_BASE via environment variable.
-  config.secret_key_base = ENV["SECRET_KEY_BASE"] || ENV["SECRET_KEY_BASE_DUMMY"]
+  config.secret_key_base = ENV["SECRET_KEY_BASE"] || ENV["SECRET_KEY_BASE_DUMMY"] ||
+                           "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 
   # Code is not reloaded between requests.
   config.enable_reloading = false

@@ -88,3 +88,15 @@ production:
   adapter: sqlite3
   database: db/production.sqlite3
   pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  cache:
+    adapter: sqlite3
+    database: db/production_cache.sqlite3
+    pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  queue:
+    adapter: sqlite3
+    database: db/production_queue.sqlite3
+    pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
+  cable:
+    adapter: sqlite3
+    database: db/production_cable.sqlite3
+    pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
