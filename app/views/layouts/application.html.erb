@@ -278,17 +278,17 @@
               <h3 class="text-sm font-semibold text-gray-900 tracking-wider uppercase">Para Alunos</h3>
               <ul class="mt-4 space-y-4">
                 <li><%= link_to "Catálogo de Cursos", courses_path, class: "text-base text-gray-600 hover:text-gray-900" %></li>
-                <li><%= link_to "Meus Cursos", "#", class: "text-base text-gray-600 hover:text-gray-900" %></li>
-                <li><%= link_to "Certificados", "#", class: "text-base text-gray-600 hover:text-gray-900" %></li>
+                <li><%= link_to "Meus Cursos", user_signed_in? ? aluno_courses_path : new_user_session_path, class: "text-base text-gray-600 hover:text-gray-900" %></li>
+                <li><%= link_to "Certificados", user_signed_in? ? aluno_courses_path : new_user_session_path, class: "text-base text-gray-600 hover:text-gray-900" %></li>
               </ul>
             </div>
             
             <div>
               <h3 class="text-sm font-semibold text-gray-900 tracking-wider uppercase">Para Parceiros</h3>
               <ul class="mt-4 space-y-4">
-                <li><%= link_to "Seja um Instrutor", "#", class: "text-base text-gray-600 hover:text-gray-900" %></li>
-                <li><%= link_to "Programa de Afiliados", "#", class: "text-base text-gray-600 hover:text-gray-900" %></li>
-                <li><%= link_to "Central de Ajuda", "#", class: "text-base text-gray-600 hover:text-gray-900" %></li>
+                <li><%= link_to "Seja um Instrutor", new_user_registration_path, class: "text-base text-gray-600 hover:text-gray-900" %></li>
+                <li><%= link_to "Programa de Afiliados", user_signed_in? ? affiliate_dashboard_path : new_user_session_path, class: "text-base text-gray-600 hover:text-gray-900" %></li>
+                <li><%= link_to "Central de Ajuda", "mailto:suporte@cursoafiliados.com", class: "text-base text-gray-600 hover:text-gray-900" %></li>
               </ul>
             </div>
           </div>
@@ -302,7 +302,7 @@
             <div class="flex space-x-6">
               <%= link_to "Privacidade", "#", class: "text-gray-600 hover:text-gray-900 text-sm" %>
               <%= link_to "Termos", "#", class: "text-gray-600 hover:text-gray-900 text-sm" %>
-              <%= link_to "Contato", "#", class: "text-gray-600 hover:text-gray-900 text-sm" %>
+              <%= link_to "Contato", "mailto:suporte@cursoafiliados.com", class: "text-gray-600 hover:text-gray-900 text-sm" %>
             </div>
           </div>
         </div>

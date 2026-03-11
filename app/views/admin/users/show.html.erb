@@ -71,21 +71,25 @@
         <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
           <h2 class="text-xl font-semibold text-gray-900">Ações</h2>
         </div>
-        
+
         <div class="p-6 space-y-4">
-          <%= link_to "Editar Usuário", edit_admin_user_path(@user), 
-              class: "w-full bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 font-medium text-center" %>
-          
-          <%= link_to "Ver Matrículas", "#", 
-              class: "w-full bg-green-600 text-white px-4 py-3 rounded-lg hover:bg-green-700 font-medium text-center" %>
-          
-          <%= link_to "Ver Transações", "#", 
-              class: "w-full bg-purple-600 text-white px-4 py-3 rounded-lg hover:bg-purple-700 font-medium text-center" %>
-          
-          <%= link_to "Remover Usuário", admin_user_path(@user), 
-              method: :delete,
-              data: { confirm: 'Tem certeza que deseja remover este usuário? Esta ação não pode ser desfeita.' },
-              class: "w-full bg-red-600 text-white px-4 py-3 rounded-lg hover:bg-red-700 font-medium text-center" %>
+          <p class="text-sm text-gray-600">Gerencie rapidamente este usuário.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <%= link_to "✏️ Editar Usuário", edit_admin_user_path(@user),
+                class: "w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-300 transition" %>
+
+            <%= link_to "🎓 Ver Matrículas", admin_users_path(q: @user.email),
+                class: "w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 bg-sky-600 text-white font-semibold shadow-md hover:bg-sky-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-sky-300 transition" %>
+
+            <%= link_to "💳 Ver Transações", "#user_transactions",
+                class: "w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 bg-indigo-600 text-white font-semibold shadow-md hover:bg-indigo-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-300 transition" %>
+
+            <%= link_to "🗑️ Remover Usuário", admin_user_path(@user),
+                method: :delete,
+                data: { confirm: 'Tem certeza que deseja remover este usuário? Esta ação não pode ser desfeita.' },
+                class: "w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 bg-red-600 text-white font-semibold shadow-md hover:bg-red-700 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-red-300 transition" %>
+          </div>
         </div>
       </div>
     </div>
@@ -95,7 +99,7 @@
   <div class="mt-8">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <!-- Recent Enrollments -->
-      <div class="bg-white shadow-lg rounded-lg">
+      <div id="user_enrollments" class="bg-white shadow-lg rounded-lg scroll-mt-24">
         <div class="px-6 py-4 border-b border-gray-200">
           <h2 class="text-xl font-semibold text-gray-900">Matrículas Recentes</h2>
         </div>
@@ -126,7 +130,7 @@
       </div>
       
       <!-- Recent Transactions -->
-      <div class="bg-white shadow-lg rounded-lg">
+      <div id="user_transactions" class="bg-white shadow-lg rounded-lg scroll-mt-24">
         <div class="px-6 py-4 border-b border-gray-200">
           <h2 class="text-xl font-semibold text-gray-900">Transações Recentes</h2>
         </div>
