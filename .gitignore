@@ -3,3 +3,7 @@
 /tmp/
 /storage/*
 !/storage/.keep
+
+# Ignore key files for decrypting credentials and more.
+/config/credentials/*.key
+
