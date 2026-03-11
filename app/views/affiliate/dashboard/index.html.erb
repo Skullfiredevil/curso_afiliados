@@ -1,0 +1,352 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Header -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Painel do Afiliado</h1>
+    <p class="text-gray-600 mt-2">Bem-vindo, <%= current_user.name %>!</p>
+  </div>
+  
+  <!-- Statistics Overview -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Total Cliques -->
+    <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+      <div class="flex items-center">
+        <div class="p-3 bg-purple-100 rounded-full">
+          <svg class="w-6 h-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">Total Cliques</p>
+          <p class="text-3xl font-bold text-gray-900"><%= @total_clicks %></p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Vendas Geradas -->
+    <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+      <div class="flex items-center">
+        <div class="p-3 bg-blue-100 rounded-full">
+          <svg class="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2H3a2 2 0 00-2-2V6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v10a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">Vendas Geradas</p>
+          <p class="text-3xl font-bold text-gray-900"><%= @affiliate_sales.count %></p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Comissão Acumulada -->
+    <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+      <div class="flex items-center">
+        <div class="p-3 bg-green-100 rounded-full">
+          <svg class="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">Comissão Acumulada</p>
+          <p class="text-3xl font-bold text-green-600">R$ <%= @total_earnings.round(2) %></p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Saque Disponível -->
+    <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100 hover:shadow-xl transition-shadow duration-300">
+      <div class="flex items-center">
+        <div class="p-3 bg-orange-100 rounded-full">
+          <svg class="w-6 h-6 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h2m-2 4h2a2 2 0 012 2v6a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">Saque Disponível</p>
+          <p class="text-3xl font-bold text-gray-900">R$ <%= @affiliate.available_balance.round(2) %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Big Withdrawal Button -->
+  <div class="mb-8 text-center">
+    <button onclick="document.getElementById('withdrawal-modal').classList.remove('hidden')" 
+            class="bg-green-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-green-700 transition-colors duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+      <svg class="w-6 h-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h2m-2 4h2a2 2 0 012 2v6a2 2 0 01-2 2z" />
+      </svg>
+      Solicitar Saque
+    </button>
+    <p class="text-gray-600 mt-2">Saldo disponível: R$ <%= @affiliate.available_balance.round(2) %></p>
+  </div>
+  
+  <!-- Meus Links de Afiliado -->
+  <div class="bg-white shadow-xl rounded-xl overflow-hidden mb-8">
+    <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+      <h2 class="text-xl font-semibold text-gray-900">Meus Links de Afiliado</h2>
+    </div>
+    
+    <div class="p-6">
+      <!-- Universal Link -->
+      <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 mb-6 border border-blue-200">
+        <h3 class="text-lg font-semibold text-blue-900 mb-3 flex items-center">
+          <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+          </svg>
+          Link Universal
+        </h3>
+        <p class="text-sm text-blue-700 mb-4">Use este link para promover todos os cursos da plataforma</p>
+        <div data-controller="clipboard">
+          <div class="flex items-center space-x-3">
+            <input type="text" 
+                   data-clipboard-target="input"
+                   value="<%= request.base_url %>?aff=<%= @affiliate.code %>" 
+                   readonly 
+                   class="flex-1 px-4 py-3 bg-white border border-gray-300 rounded-lg text-sm font-mono">
+            <button data-clipboard-target="button"
+                    data-action="click->clipboard#copy"
+                    class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors duration-300 flex items-center">
+              <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Copiar</span>
+            </button>
+          </div>
+          <p data-clipboard-target="feedback" class="hidden mt-2 text-sm font-medium"></p>
+        </div>
+      </div>
+      
+      <!-- Course Links -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-semibold text-gray-900">Links por Curso</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <% @courses.each do |course| %>
+            <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="font-medium text-gray-900"><%= course.title %></h4>
+                <span class="text-sm text-gray-500">R$ <%= course.price.round(2) %></span>
+              </div>
+              <div data-controller="clipboard">
+                <div class="flex items-center space-x-2">
+                  <input type="text" 
+                         data-clipboard-target="input"
+                         value="<%= course_url(course, aff: @affiliate.code) %>" 
+                         readonly 
+                         class="flex-1 px-3 py-2 bg-white border border-gray-300 rounded text-xs font-mono">
+                  <button data-clipboard-target="button"
+                          data-action="click->clipboard#copy"
+                          class="bg-indigo-600 text-white px-3 py-2 rounded hover:bg-indigo-700 transition-colors duration-300 flex items-center text-sm">
+                    <svg class="w-3 h-3 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    Copiar
+                  </button>
+                </div>
+                <p data-clipboard-target="feedback" class="hidden mt-1 text-xs font-medium"></p>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Promoted Courses Table -->
+  <div class="bg-white shadow-xl rounded-xl overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+      <h2 class="text-xl font-semibold text-gray-900">Cursos Promovidos</h2>
+    </div>
+    
+    <div class="overflow-x-auto">
+      <table class="w-full">
+        <thead class="bg-gray-50 border-b border-gray-200">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Curso
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Cliques
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Vendas
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Comissão
+            </th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              Taxa
+            </th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+          <% @courses.each do |course| %>
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="flex items-center">
+                  <%= image_tag course.thumbnail_url, class: "h-8 w-10 rounded object-cover mr-3" %>
+                  <div>
+                    <div class="text-sm font-medium text-gray-900"><%= course.title %></div>
+                    <div class="text-xs text-gray-500">R$ <%= course.price.round(2) %></div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm font-medium text-gray-900">
+                  <%= @affiliate_clicks.where(course: course).count %>
+                </div>
+                <div class="text-xs text-gray-500">cliques</div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm font-medium text-gray-900">
+                  <%= @affiliate_sales.where(course: course).count %>
+                </div>
+                <div class="text-xs text-gray-500">vendas</div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm font-medium text-green-600">
+                  R$ <%= @affiliate_sales.where(course: course).sum(:commission).round(2) %>
+                </div>
+                <div class="text-xs text-gray-500">comissão</div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm font-medium text-gray-900">
+                  <% clicks = @affiliate_clicks.where(course: course).count %>
+                  <% sales = @affiliate_sales.where(course: course).count %>
+                  <%= clicks > 0 ? ((sales.to_f / clicks) * 100).round(1) : 0 %>%
+                </div>
+                <div class="text-xs text-gray-500">conversão</div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <!-- Recent Activity -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+    <!-- Recent Clicks -->
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-xl font-semibold text-gray-900">Cliques Recentes</h2>
+      </div>
+      
+      <div class="p-6">
+        <% if @affiliate_clicks.any? %>
+          <div class="space-y-4">
+            <% @affiliate_clicks.limit(10).each do |click| %>
+              <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                <div>
+                  <h4 class="font-medium text-gray-900"><%= click.course.title %></h4>
+                  <p class="text-sm text-gray-600">
+                    <%= click.created_at.strftime("%d/%m/%Y %H:%M") %>
+                  </p>
+                </div>
+                <span class="text-sm text-purple-600 font-medium">Clique registrado</span>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="text-center py-8">
+            <svg class="w-12 h-12 text-gray-400 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <p class="text-gray-500">Nenhum clique registrado ainda.</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    
+    <!-- Recent Sales -->
+    <div class="bg-white shadow-xl rounded-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
+        <h2 class="text-xl font-semibold text-gray-900">Vendas Recentes</h2>
+      </div>
+      
+      <div class="p-6">
+        <% if @affiliate_sales.any? %>
+          <div class="space-y-4">
+            <% @affiliate_sales.limit(10).each do |sale| %>
+              <div class="flex items-center justify-between p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors">
+                <div>
+                  <h4 class="font-medium text-gray-900"><%= sale.course.title %></h4>
+                  <p class="text-sm text-gray-600">
+                    <%= sale.created_at.strftime("%d/%m/%Y %H:%M") %>
+                  </p>
+                </div>
+                <div class="text-right">
+                  <p class="text-lg font-bold text-green-600">R$ <%= sale.commission.round(2) %></p>
+                  <p class="text-sm text-gray-600">Comissão</p>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="text-center py-8">
+            <svg class="w-12 h-12 text-gray-400 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2H3a2 2 0 00-2-2V6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v10a2 2 0 01-2 2z" />
+            </svg>
+            <p class="text-gray-500">Nenhuma venda registrada ainda.</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Withdrawal Modal -->
+<div id="withdrawal-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+    <h3 class="text-2xl font-bold text-gray-900 mb-4">Solicitar Saque</h3>
+    
+    <div class="mb-6">
+      <div class="bg-gray-50 rounded-lg p-4">
+        <div class="flex justify-between mb-2">
+          <span class="text-gray-600">Saldo disponível:</span>
+          <span class="font-bold text-green-600">R$ <%= @affiliate.available_balance.round(2) %></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-600">Taxa de saque:</span>
+          <span class="font-medium">R$ 0,00</span>
+        </div>
+        <div class="border-t border-gray-300 mt-2 pt-2">
+          <div class="flex justify-between">
+            <span class="font-semibold">Valor a receber:</span>
+            <span class="font-bold text-green-600">R$ <%= @affiliate.available_balance.round(2) %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <%= form_with(model: @withdrawal = Withdrawal.new, url: affiliate_withdrawals_path, local: true) do |form| %>
+      <div class="mb-4">
+        <%= form.label :amount, "Valor do saque", class: "block text-sm font-medium text-gray-700 mb-2" %>
+        <%= form.number_field :amount, 
+            value: @affiliate.available_balance.round(2),
+            min: 1,
+            max: @affiliate.available_balance.round(2),
+            step: 0.01,
+            class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500",
+            required: true %>
+      </div>
+      
+      <div class="mb-6">
+        <%= form.label :notes, "Observações (opcional)", class: "block text-sm font-medium text-gray-700 mb-2" %>
+        <%= form.text_area :notes, rows: 3, 
+            class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500",
+            placeholder: "Adicione alguma observação sobre este saque..." %>
+      </div>
+      
+      <div class="flex space-x-3">
+        <%= form.submit "Confirmar Saque", 
+            class: "flex-1 bg-green-600 text-white px-4 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors duration-300" %>
+        <button type="button" onclick="document.getElementById('withdrawal-modal').classList.add('hidden')"
+                class="flex-1 bg-gray-200 text-gray-800 px-4 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors duration-300">
+          Cancelar
+        </button>
+      </div>
+    <% end %>
+  </div>
+</div>

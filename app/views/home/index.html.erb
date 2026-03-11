@@ -1,0 +1,221 @@
+<section class="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-indigo-600 via-purple-600 to-blue-600 opacity-90"></div>
+  <div class="absolute inset-0">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+         alt="Estudando online"
+         class="w-full h-full object-cover opacity-20">
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+    <div class="max-w-4xl mx-auto">
+      <div class="inline-flex items-center px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm border border-white/30 mb-6">
+        <svg class="w-4 h-4 text-yellow-300 mr-2" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+        </svg>
+        <span class="text-white font-semibold">Plataforma completa para alunos, instrutores e afiliados</span>
+      </div>
+
+      <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 leading-tight">
+        Aprenda, crie cursos e ganhe dinheiro promovendo conhecimento
+      </h1>
+
+      <p class="text-lg md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
+        Comece com <span class="font-semibold">R$ 50,00 de saldo grátis</span> para testar a plataforma como aluno,
+        instrutor e afiliado em um ambiente 100% seguro.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <%= link_to courses_path,
+            class: "bg-white text-indigo-600 px-8 py-3 rounded-xl font-bold text-lg hover:bg-gray-100 transform transition-all duration-200 hover:scale-105 shadow-xl flex items-center justify-center" do %>
+          <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+          Explorar cursos
+        <% end %>
+
+        <%= link_to new_user_registration_path,
+            class: "border-2 border-white text-white px-8 py-3 rounded-xl font-bold text-lg hover:bg-white hover:text-indigo-600 transform transition-all duration-200 hover:scale-105 flex items-center justify-center" do %>
+          <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          </svg>
+          Criar conta gratuita
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white py-10 border-y border-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div>
+        <div class="text-3xl md:text-4xl font-bold text-indigo-600 mb-1">
+          +<%= @total_courses %>
+        </div>
+        <p class="text-gray-600 text-sm md:text-base">Cursos disponíveis</p>
+      </div>
+
+      <div>
+        <div class="text-3xl md:text-4xl font-bold text-indigo-600 mb-1">
+          <%= number_to_human(@total_enrollments, units: { thousand: "K", million: "M" }) %>
+        </div>
+        <p class="text-gray-600 text-sm md:text-base">Matrículas realizadas</p>
+      </div>
+
+      <div>
+        <div class="text-3xl md:text-4xl font-bold text-indigo-600 mb-1">
+          <%= @total_reviews %>
+        </div>
+        <p class="text-gray-600 text-sm md:text-base">Avaliações de alunos</p>
+      </div>
+
+      <div>
+        <div class="text-3xl md:text-4xl font-bold text-indigo-600 mb-1">
+          <%= @featured_instructors %>
+        </div>
+        <p class="text-gray-600 text-sm md:text-base">Instrutores ativos</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cursos" class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+        Cursos em destaque
+      </h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Descubra os cursos mais populares da plataforma e comece a aprender hoje mesmo.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <% @featured_courses.each_with_index do |course, index| %>
+        <div class="transform transition duration-300 hover:-translate-y-1">
+          <%= render "course_card", course: course %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="text-center mt-10">
+      <%= link_to courses_path,
+          class: "inline-flex items-center bg-indigo-600 text-white px-8 py-3 rounded-xl font-semibold hover:bg-indigo-700 transform transition-all duration-200 hover:scale-105 shadow-lg" do %>
+        Ver catálogo completo
+        <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<section id="funcionalidades" class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+        Uma plataforma para cada tipo de usuário
+      </h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Do primeiro curso à sua primeira comissão como afiliado, tudo foi pensado para ser simples e intuitivo.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+        <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 19 7.5 19s3.332-.523 4.5-1.747V6.253z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Para alunos</h3>
+        <p class="text-gray-600">
+          Catálogo completo, aulas em texto de alta qualidade, certificados e acesso vitalício às matrículas.
+        </p>
+      </div>
+
+      <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+        <div class="w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Para instrutores</h3>
+        <p class="text-gray-600">
+          Crie cursos modulares, gerencie matrículas, acompanhe desempenho e construa sua audiência.
+        </p>
+      </div>
+
+      <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+        <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-2">Para afiliados</h3>
+        <p class="text-gray-600">
+          Links únicos por curso, comissões de 20% em cada venda e dashboards claros para acompanhar resultados.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="depoimentos" class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+        O que nossos alunos dizem
+      </h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Depoimentos de quem já usou a plataforma para estudar, ensinar e gerar renda com conhecimento.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <% @recent_reviews.each_with_index do |testimonial, index| %>
+        <div class="transform transition duration-300 hover:-translate-y-1">
+          <%= render "testimonial_card", testimonial: testimonial %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<section class="py-16 bg-gradient-to-r from-indigo-600 to-purple-600">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="text-white">
+        <h3 class="text-3xl font-bold mb-4">
+          Pronto para começar sua jornada?
+        </h3>
+        <p class="text-white/90 text-lg mb-4">
+          Use as credenciais de demonstração para testar todos os papéis: aluno, instrutor, afiliado e administrador.
+        </p>
+        <p class="text-white/80 text-sm mb-4">
+          As senhas são seguras e diferentes para cada usuário — consulte a documentação ou peça ao time para acessos atualizados.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-xl">
+        <h4 class="text-xl font-semibold text-gray-900 mb-3">
+          Comece agora mesmo
+        </h4>
+        <p class="text-gray-600 mb-6">
+          Crie sua conta gratuita ou faça login com um dos usuários de demonstração para explorar a plataforma completa.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <%= link_to new_user_registration_path,
+              class: "flex-1 inline-flex items-center justify-center bg-indigo-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition-colors" do %>
+            Criar conta
+          <% end %>
+          <%= link_to new_user_session_path,
+              class: "flex-1 inline-flex items-center justify-center bg-gray-100 text-gray-900 px-5 py-3 rounded-xl font-semibold hover:bg-gray-200 transition-colors" do %>
+            Fazer login
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

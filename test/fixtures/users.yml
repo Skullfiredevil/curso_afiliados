@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  email: user1@example.com
+  encrypted_password: "password"
+  name: "User One"
+  balance: 50.0
+
+two:
+  email: user2@example.com
+  encrypted_password: "password"
+  name: "User Two"
+  balance: 75.0

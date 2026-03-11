@@ -1,0 +1,63 @@
+<div class="max-w-6xl mx-auto">
+  <div class="flex justify-between items-center mb-8">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-900">Módulos do Curso</h1>
+      <p class="text-gray-600 mt-1"><%= @course.title %></p>
+    </div>
+    <%= link_to "Novo Módulo", new_instructor_course_course_module_path(@course), 
+        class: "bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700" %>
+  </div>
+  
+  <% if @course_modules.empty? %>
+    <div class="text-center py-12">
+      <div class="text-gray-400 mb-4">
+        <svg class="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-medium text-gray-900 mb-2">Nenhum módulo encontrado</h3>
+      <p class="text-gray-500">Comece criando o primeiro módulo do seu curso.</p>
+    </div>
+  <% else %>
+    <div class="space-y-4">
+      <% @course_modules.each do |module_item| %>
+        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+          <div class="flex justify-between items-center">
+            <div class="flex-1">
+              <div class="flex items-center space-x-3">
+                <h3 class="text-lg font-semibold text-gray-900">
+                  <%= link_to module_item.title, instructor_course_course_module_path(@course, module_item), 
+                      class: "hover:text-blue-600" %>
+                </h3>
+                <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-800">
+                  Posição: <%= module_item.position %>
+                </span>
+              </div>
+              
+              <div class="mt-2 flex items-center space-x-4 text-sm text-gray-600">
+                <span><%= module_item.total_lessons %> aulas</span>
+                <span>•</span>
+                <span><%= module_item.preview_lessons.count %> aulas de demonstração</span>
+              </div>
+            </div>
+            
+            <div class="flex space-x-2">
+              <%= link_to "Ver Aulas", instructor_course_course_module_path(@course, module_item), 
+                  class: "bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" %>
+              <%= link_to "Editar", edit_instructor_course_course_module_path(@course, module_item), 
+                  class: "bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700" %>
+              <%= link_to "Remover", instructor_course_course_module_path(@course, module_item), 
+                  data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja remover este módulo e todas as suas aulas?" },
+                  class: "bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+  
+  <div class="mt-8">
+    <%= link_to "← Voltar para Curso", instructor_course_path(@course), 
+        class: "text-blue-600 hover:text-blue-800" %>
+  </div>
+</div>

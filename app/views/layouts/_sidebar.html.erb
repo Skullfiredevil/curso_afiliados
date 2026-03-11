@@ -1,0 +1,203 @@
+<!-- Sidebar for logged-in users -->
+<% if user_signed_in? %>
+  <aside id="sidebar" 
+         class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-gray-200 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 transition-transform duration-300 ease-in-out"
+         data-controller="sidebar"
+         data-sidebar-target="sidebar">
+    
+    <!-- Sidebar Header -->
+    <div class="flex items-center justify-between h-16 px-6 border-b border-gray-200">
+      <div class="flex items-center">
+        <div class="h-8 w-8 rounded-full bg-indigo-600 flex items-center justify-center">
+          <span class="text-white font-medium text-sm">
+            <%= current_user.name.first.upcase %>
+          </span>
+        </div>
+        <div class="ml-3">
+          <p class="text-sm font-medium text-gray-900"><%= current_user.name %></p>
+          <p class="text-xs text-gray-500"><%= current_user.role_list %></p>
+        </div>
+      </div>
+      
+      <!-- Mobile close button -->
+      <button type="button"
+              class="lg:hidden p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100"
+              data-action="click->sidebar#hide">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Balance Card -->
+    <div class="px-6 py-4 bg-gradient-to-r from-green-50 to-emerald-50 border-b border-gray-200">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm text-gray-600">Saldo Disponível</p>
+          <p class="text-2xl font-bold text-green-600">R$ <%= current_user.balance.round(2) %></p>
+        </div>
+        <div class="p-2 bg-green-100 rounded-full">
+          <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M8.433 7.418c.155-.103.346-.196.567-.267.651-.23 1.198-.23 1.848 0 .447.16.812.361 1.09.567.278.206.523.446.735.718.212.272.372.577.48.904.108.327.162.66.162.998 0 .338-.054.671-.162.998a2.53 2.53 0 01-.48.904c-.212.272-.457.512-.735.718a2.53 2.53 0 01-1.09.567c-.65.23-1.197.23-1.848 0a2.53 2.53 0 01-1.09-.567 2.53 2.53 0 01-.734-.718 2.53 2.53 0 01-.48-.904A2.53 2.53 0 015.5 12a2.53 2.53 0 01.162-.998c.108-.327.268-.632.48-.904.212-.272.457-.512.734-.718.278-.206.523-.446 1.09-.567.651-.23 1.197-.23 1.848 0z"/>
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+      <!-- Main Navigation -->
+      <div class="mb-6">
+        <h3 class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Navegação</h3>
+        <div class="mt-3 space-y-1">
+          <%= link_to courses_path, class: sidebar_link_class(courses_path) do %>
+            <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            Catálogo de Cursos
+          <% end %>
+          
+          <% if current_user.has_role?(:aluno) %>
+            <%= link_to aluno_courses_path, class: sidebar_link_class(aluno_courses_path) do %>
+              <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+              Meus Cursos
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Role-based Navigation -->
+      <% if current_user.has_role?(:instrutor) %>
+        <div class="mb-6">
+          <h3 class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Área do Instrutor</h3>
+          <div class="mt-3 space-y-1">
+            <%= link_to instructor_dashboard_path, class: sidebar_link_class(instructor_dashboard_path) do %>
+              <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+              Dashboard
+            <% end %>
+            <%= link_to instructor_courses_path, class: sidebar_link_class(instructor_courses_path) do %>
+              <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              Meus Cursos
+            <% end %>
+            <%= link_to instructor_withdrawals_path, class: sidebar_link_class(instructor_withdrawals_path) do %>
+              <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              Saques de Afiliados
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if current_user.has_role?(:afiliado) %>
+        <div class="mb-6">
+          <h3 class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Área do Afiliado</h3>
+          <div class="mt-3 space-y-1">
+            <%= link_to affiliate_dashboard_path, class: sidebar_link_class(affiliate_dashboard_path) do %>
+              <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Dashboard
+            <% end %>
+            <%= link_to affiliate_links_path, class: sidebar_link_class(affiliate_links_path) do %>
+              <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+              </svg>
+              Links de Afiliado
+            <% end %>
+            <%= link_to affiliate_withdrawals_path, class: sidebar_link_class(affiliate_withdrawals_path) do %>
+              <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              Meus Saques
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if current_user.has_role?(:admin) %>
+        <div class="mb-6">
+          <h3 class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Administração</h3>
+          <div class="mt-3 space-y-1">
+            <%= link_to admin_dashboard_path, class: sidebar_link_class(admin_dashboard_path) do %>
+              <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+              Dashboard
+            <% end %>
+            <%= link_to admin_users_path, class: sidebar_link_class(admin_users_path) do %>
+              <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+              Usuários
+            <% end %>
+            <%= link_to admin_courses_path, class: sidebar_link_class(admin_courses_path) do %>
+              <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              Cursos
+            <% end %>
+            <%= link_to admin_coupons_path, class: sidebar_link_class(admin_coupons_path) do %>
+              <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" />
+              </svg>
+              Cupons
+            <% end %>
+            <%= link_to admin_withdrawals_path, class: sidebar_link_class(admin_withdrawals_path) do %>
+              <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              Saques
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Account -->
+      <div class="mb-6">
+        <h3 class="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">Conta</h3>
+        <div class="mt-3 space-y-1">
+          <%= link_to profile_path, class: sidebar_link_class(profile_path) do %>
+            <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            Perfil
+          <% end %>
+          <%= link_to destroy_user_session_path, 
+              data: { turbo_method: :delete }, 
+              class: "group flex items-center px-3 py-2 text-sm font-medium rounded-md text-gray-700 hover:text-gray-900 hover:bg-gray-50" do %>
+            <svg class="mr-3 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Sair
+          <% end %>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Mobile sidebar overlay -->
+  <div id="sidebar-overlay" 
+       class="fixed inset-0 bg-gray-600 bg-opacity-75 z-30 hidden lg:hidden"
+       data-sidebar-target="overlay"
+       data-action="click->sidebar#hide">
+  </div>
+
+  <!-- Mobile sidebar toggle button -->
+  <button type="button"
+          class="lg:hidden fixed bottom-4 right-4 z-50 p-3 bg-indigo-600 text-white rounded-full shadow-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+          data-action="click->sidebar#show">
+    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
+<% end %>
+
+ 

@@ -1,0 +1,76 @@
+<div class="max-w-2xl mx-auto">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Solicitar Saque</h1>
+    <p class="text-gray-600 mt-2">Solicite o saque de suas comissões</p>
+  </div>
+  
+  <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+    <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+      <h2 class="text-lg font-semibold text-gray-900">Informações do Saque</h2>
+    </div>
+    
+    <div class="p-6">
+      <%= form_with(model: @withdrawal, url: affiliate_withdrawals_path, local: true, 
+          class: "space-y-6") do |form| %>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <%= form.label :amount, "Valor do Saque", class: "block text-sm font-medium text-gray-700" %>
+            <div class="mt-1 relative rounded-md shadow-sm">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <span class="text-gray-500 sm:text-sm">R$</span>
+              </div>
+              <%= form.number_field :amount, 
+                  step: "0.01",
+                  min: "0.01",
+                  max: @affiliate.available_balance,
+                  class: "block w-full pl-12 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 sm:text-sm",
+                  placeholder: "0.00" %>
+            </div>
+            <p class="mt-2 text-sm text-gray-500">
+              Saldo disponível: R$ <%= @affiliate.available_balance.round(2) %>
+            </p>
+          </div>
+          
+          <div>
+            <%= form.label :notes, "Observações", class: "block text-sm font-medium text-gray-700" %>
+            <%= form.text_area :notes, rows: 4,
+                class: "mt-1 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm",
+                placeholder: "Adicione observações sobre este saque (opcional)" %>
+          </div>
+        </div>
+        
+        <% if @withdrawal.errors.any? %>
+          <div class="rounded-md bg-red-50 p-4">
+            <div class="flex">
+              <div class="flex-shrink-0">
+                <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 016 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000-2v4a1 1 0 001 1h4a1 1 0 001-1V9a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                </svg>
+              </div>
+              <div class="ml-3">
+                <h3 class="text-sm font-medium text-red-800">
+                  <%= pluralize(@withdrawal.errors.count, "erro impediu", "erros impediram") %> o cadastro deste saque
+                </h3>
+                <div class="mt-2 text-sm text-red-700">
+                  <ul class="list-disc list-inside space-y-1">
+                    <% @withdrawal.errors.full_messages.each do |message| %>
+                      <li><%= message %></li>
+                    <% end %>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        
+        <div class="flex justify-end space-x-3">
+          <%= link_to "Cancelar", affiliate_withdrawals_path, 
+              class: "bg-gray-300 text-gray-700 px-6 py-3 rounded-md hover:bg-gray-400 font-medium" %>
+          <%= form.submit "Solicitar Saque", 
+              class: "bg-green-600 text-white px-6 py-3 rounded-md hover:bg-green-700 font-medium" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  affiliate: one
+  amount: 9.99
+  status: MyString
+  notes: MyText
+  processed_by: one
+  processed_at: 2026-03-07 00:56:02
+
+two:
+  affiliate: two
+  amount: 9.99
+  status: MyString
+  notes: MyText
+  processed_by: two
+  processed_at: 2026-03-07 00:56:02

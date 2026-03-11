@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: Curso de Programação
+  description: MyText
+  price: 9.99
+  instrutor: one
+  slug: curso-de-programacao
+  archived: false
+  category: one
+
+two:
+  title: Curso de Design
+  description: MyText
+  price: 9.99
+  instrutor: two
+  slug: curso-de-design
+  archived: false
+  category: two

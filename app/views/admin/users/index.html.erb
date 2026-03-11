@@ -1,0 +1,138 @@
+<div class="max-w-7xl mx-auto">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Gerenciar Usuários</h1>
+    <p class="text-gray-600 mt-2">Gerencie todos os usuários e suas permissões</p>
+  </div>
+  
+  <!-- Search and Filters -->
+  <div class="bg-white shadow-lg rounded-lg p-6 mb-8">
+    <%= search_form_for @q do |f| %>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <%= f.label :name_cont, "Nome", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.search_field :name_cont, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+        </div>
+        
+        <div>
+          <%= f.label :email_cont, "Email", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.search_field :email_cont, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+        </div>
+        
+        <div>
+          <%= f.label :roles_name_cont, "Função", class: "block text-sm font-medium text-gray-700" %>
+          <%= f.search_field :roles_name_cont, class: "mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm" %>
+        </div>
+      </div>
+      
+      <div class="mt-4 flex justify-end">
+        <%= f.submit "Pesquisar", class: "bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700" %>
+        <%= link_to "Novo Usuário", new_admin_user_path, 
+            class: "bg-green-600 text-white px-6 py-2 ml-4 rounded-md hover:bg-green-700" %>
+      </div>
+    <% end %>
+  </div>
+  
+  <!-- Users Table -->
+  <div class="bg-white shadow-lg rounded-lg">
+    <div class="px-6 py-4 border-b border-gray-200">
+      <h2 class="text-xl font-semibold text-gray-900">Usuários (<%= @paginated_users.total_count %>)</h2>
+    </div>
+    
+    <% if @paginated_users.any? %>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Funções</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Saldo</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data de Cadastro</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+            <% @paginated_users.each do |user| %>
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <div class="flex items-center">
+                    <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xs">
+                      <%= user.name.first %>
+                    </div>
+                    <div class="ml-3">
+                      <div class="text-sm font-medium text-gray-900"><%= user.name %></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <%= user.email %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <div class="flex items-center space-x-2">
+                    <% user.roles.each do |role| %>
+                      <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
+                        <%= role.name %>
+                      </span>
+                    <% end %>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                  R$ <%= user.balance.round(2) %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <%= user.created_at.strftime("%d/%m/%Y") %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <div class="flex space-x-2">
+                    <%= link_to "Ver", admin_user_path(user), 
+                        class: "text-blue-600 hover:text-blue-900" %>
+                    <%= link_to "Editar", edit_admin_user_path(user), 
+                        class: "text-green-600 hover:text-green-900" %>
+                    <%= link_to "Remover", admin_user_path(user), 
+                        method: :delete,
+                        data: { confirm: 'Tem certeza que deseja remover este usuário?' },
+                        class: "text-red-600 hover:text-red-900" %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      
+      <!-- Pagination -->
+      <div class="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6">
+        <div class="flex-1 flex justify-between sm:hidden">
+          <%= link_to "Anterior", "#", class: "relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50" %>
+          <%= link_to "Próximo", "#", class: "ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50" %>
+        </div>
+        <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+          <div>
+            <p class="text-sm text-gray-700">
+              Mostrando
+              <span class="font-medium"><%= @paginated_users.offset_value + 1 %></span>
+              até
+              <span class="font-medium"><%= [@paginated_users.offset_value + @paginated_users.per_page, @paginated_users.total_count].min %></span>
+              de
+              <span class="font-medium"><%= @paginated_users.total_count %></span>
+              resultados
+            </p>
+          </div>
+          <div>
+            <%= paginate @paginated_users %>
+          </div>
+        </div>
+      </div>
+    <% else %>
+      <div class="text-center py-12">
+        <div class="text-gray-400 mb-4">
+          <svg class="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 016-6V7a6 6 0 00-6-6h2" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-medium text-gray-900 mb-2">Nenhum usuário encontrado</h3>
+        <p class="text-gray-500">Nenhum usuário corresponde à sua pesquisa.</p>
+      </div>
+    <% end %>
+  </div>
+</div>

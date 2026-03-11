@@ -1,0 +1,60 @@
+class Admin::UsersController < ApplicationController
+  before_action :authenticate_user!
+  before_action :require_admin_role!
+  before_action :set_user, only: [:show, :edit, :update, :destroy]
+  
+  def index
+    @users = User.includes(:roles).order(created_at: :desc)
+    @q = @users.ransack(params[:q])
+    @paginated_users = @q.result(distinct: true).page(params[:page]).per(20)
+  end
+  
+  def show
+    @user_roles = @user.roles
+    @user_balance = @user.balance
+    @user_enrollments = @user.enrollments.includes(:course).recent.limit(10)
+    @user_transactions = @user.transactions.includes(:course).recent.limit(10)
+  end
+  
+  def edit
+    @available_roles = Role.all
+  @user_roles = @user.roles
+  @user_balance = @user.balance
+  end
+  
+  def update
+    @available_roles = Role.all
+    
+    if @user.update(user_params)
+      # Update roles
+      if params[:user][:role_ids].present?
+        new_roles = Role.where(id: params[:user][:role_ids])
+        @user.roles = new_roles
+      end
+      
+      redirect_to admin_user_path(@user), notice: 'Usuário atualizado com sucesso!'
+    else
+      @user_roles = @user.roles
+      render :edit, status: :unprocessable_entity
+    end
+  end
+  
+  def destroy
+    @user.destroy
+    redirect_to admin_users_path, notice: 'Usuário removido com sucesso!'
+  end
+  
+  private
+  
+  def require_admin_role!
+    redirect_to root_path, alert: 'Acesso não autorizado' unless current_user.has_role?(:admin)
+  end
+  
+  def set_user
+    @user = User.find(params[:id])
+  end
+  
+  def user_params
+    params.require(:user).permit(:name, :email, :balance)
+  end
+end

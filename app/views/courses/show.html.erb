@@ -1,0 +1,414 @@
+<!-- Breadcrumb -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+  <%= link_to courses_path, class: "inline-flex items-center text-indigo-600 hover:text-indigo-800 font-medium" do %>
+    <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+    Voltar para Catálogo
+  <% end %>
+</div>
+
+<!-- Main Content -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Left Column (70%) -->
+    <div class="lg:col-span-2 space-y-8">
+      <!-- Cover Image -->
+      <div class="relative rounded-xl overflow-hidden shadow-xl">
+        <%= image_tag @course.thumbnail_url, class: "w-full h-auto object-cover" %>
+        
+        <!-- Bestseller Badge -->
+        <% if @course.enrollments.count > 10 %>
+          <div class="absolute top-4 left-4">
+            <span class="bg-orange-500 text-white px-4 py-2 rounded-full font-bold text-sm shadow-lg">
+              🔥 Mais Vendido
+            </span>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Course Header -->
+      <div class="space-y-4">
+        <!-- Category Badge -->
+        <div class="flex items-center gap-3">
+          <% if @course.category %>
+            <span class="bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full text-sm font-semibold">
+              <%= @course.category.name %>
+            </span>
+          <% end %>
+          
+          <!-- Rating -->
+          <div class="flex items-center">
+            <div class="flex text-yellow-400">
+              <% (1..5).each do |star| %>
+                <% if star <= (@course.average_rating || 4) %>
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20">
+                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                  </svg>
+                <% else %>
+                  <svg class="w-5 h-5 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                  </svg>
+                <% end %>
+              <% end %>
+            </div>
+            <span class="ml-2 text-gray-600">
+              <strong><%= @course.average_rating || 4.0 %></strong> 
+              (<%= @course.reviews.count %> avaliações)
+            </span>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <h1 class="text-3xl lg:text-4xl font-bold text-gray-900 leading-tight">
+          <%= @course.title %>
+        </h1>
+
+        <!-- Instructor Info -->
+        <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+          <div class="w-12 h-12 rounded-full bg-indigo-600 flex items-center justify-center">
+            <span class="text-white font-bold text-lg">
+              <%= @course.instrutor.name.first.upcase %>
+            </span>
+          </div>
+          <div>
+            <p class="font-semibold text-gray-900"><%= @course.instrutor.name %></p>
+            <p class="text-sm text-gray-600">Instrutor Especialista</p>
+          </div>
+          <div class="ml-auto text-right">
+            <p class="text-sm text-gray-500">
+              <%= @course.enrollments.count %> alunos
+            </p>
+            <p class="text-sm text-gray-500">
+              <%= @course.course_modules.count %> módulos
+            </p>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="prose prose-lg max-w-none">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Sobre este curso</h2>
+          <div class="text-gray-700 leading-relaxed">
+            <%= simple_format(@course.description) %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curriculum Accordion -->
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="p-6 border-b border-gray-200">
+          <h2 class="text-2xl font-bold text-gray-900">📚 Conteúdo do Curso</h2>
+          <p class="text-gray-600 mt-2">
+            <%= @course.course_modules.count %> módulos • <%= @course.lessons.count %> aulas
+          </p>
+        </div>
+        
+        <div class="divide-y divide-gray-200">
+          <% @modules.each_with_index do |module_item, module_index| %>
+            <div class="module-accordion" data-controller="accordion">
+              <!-- Module Header -->
+              <button class="w-full px-6 py-4 text-left hover:bg-gray-50 transition-colors focus:outline-none focus:bg-gray-50"
+                      data-action="click->accordion#toggle">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center">
+                      <span class="text-indigo-600 font-semibold text-sm"><%= module_index + 1 %></span>
+                    </div>
+                    <div>
+                      <h3 class="font-semibold text-gray-900"><%= module_item.title %></h3>
+                      <p class="text-sm text-gray-500"><%= module_item.lessons.count %> aulas</p>
+                    </div>
+                  </div>
+                  <svg class="w-5 h-5 text-gray-400 transform transition-transform accordion-icon" 
+                       fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </button>
+              
+              <!-- Module Content -->
+              <div class="accordion-content hidden" data-accordion-target="content">
+                <div class="px-6 pb-4 space-y-2">
+                  <% module_item.lessons.ordered.each_with_index do |lesson, lesson_index| %>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                      <div class="flex items-center space-x-3">
+                        <span class="text-gray-400 text-sm font-medium w-8">
+                          <%= lesson_index + 1 %>
+                        </span>
+                        
+                        <!-- Preview Icon -->
+                        <% if lesson.preview? %>
+                          <span class="text-green-600" title="Aula gratuita">📝</span>
+                        <% else %>
+                          <span class="text-gray-400" title="Aula paga">🔒</span>
+                        <% end %>
+                        
+                        <span class="text-gray-700"><%= lesson.title %></span>
+                        
+                        <% if lesson.preview? %>
+                          <span class="inline-block px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                            Demonstração
+                          </span>
+                        <% end %>
+                      </div>
+                      
+                      <!-- Action Button -->
+                      <% if lesson.preview? || (user_signed_in? && current_user.enrolled_in?(@course)) %>
+                        <%= link_to course_lesson_path(@course, lesson), 
+                            class: "text-indigo-600 hover:text-indigo-800 font-medium text-sm" do %>
+                          Visualizar
+                        <% end %>
+                      <% else %>
+                        <span class="text-gray-400 text-sm">Requer matrícula</span>
+                      <% end %>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Reviews Section -->
+      <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+        <div class="p-6 border-b border-gray-200">
+          <h2 class="text-2xl font-bold text-gray-900">⭐ Avaliações dos Alunos</h2>
+          <div class="flex items-center mt-2 space-x-4">
+            <div class="flex items-center">
+              <div class="flex text-yellow-400">
+                <% (1..5).each do |star| %>
+                  <% if star <= (@course.average_rating || 4) %>
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20">
+                      <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                    </svg>
+                  <% else %>
+                    <svg class="w-5 h-5 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                  <% end %>
+                <% end %>
+              </div>
+              <span class="ml-2 font-semibold"><%= @course.average_rating || 4.0 %></span>
+            </div>
+            <span class="text-gray-600"><%= @course.reviews.count %> avaliações</span>
+          </div>
+        </div>
+        
+        <div class="p-6 space-y-6">
+          <% @course.reviews.includes(:user).each do |review| %>
+            <div class="border-b border-gray-100 pb-6 last:border-b-0 last:pb-0">
+              <div class="flex items-start justify-between mb-3">
+                <div class="flex items-center space-x-3">
+                  <div class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center">
+                    <span class="text-gray-600 font-medium text-sm">
+                      <%= review.user.name.first.upcase %>
+                    </span>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900"><%= review.user.name %></h4>
+                    <div class="flex items-center space-x-2">
+                      <div class="flex text-yellow-400">
+                        <% (1..5).each do |star| %>
+                          <% if star <= review.rating %>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                              <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                            </svg>
+                          <% else %>
+                            <svg class="w-4 h-4 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                          <% end %>
+                        <% end %>
+                      </div>
+                      <span class="text-sm text-gray-500">
+                        <%= review.created_at.strftime("%d/%m/%Y") %>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-700 leading-relaxed"><%= review.comment %></p>
+            </div>
+          <% end %>
+          
+          <% if @course.reviews.empty? %>
+            <div class="text-center py-8">
+              <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              <p class="text-gray-500">Nenhuma avaliação ainda. Seja o primeiro a avaliar!</p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column (30%) - Sticky Sidebar -->
+    <div class="lg:col-span-1">
+      <div class="sticky top-24 space-y-6">
+        <!-- Price Box -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+          <div class="p-6">
+            <div class="text-center mb-6">
+              <p class="text-sm text-gray-500 mb-2">Preço do curso</p>
+              <div class="flex items-baseline justify-center">
+                <span class="text-4xl font-bold text-gray-900">R$ <%= @course.price.round(2) %></span>
+              </div>
+              <p class="text-sm text-gray-500 mt-1">Acesso vitalício</p>
+            </div>
+            
+            <!-- Purchase Button -->
+            <% if user_signed_in? %>
+              <% if current_user.enrolled_in?(@course) %>
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
+                  <div class="flex items-center">
+                    <svg class="w-6 h-6 text-green-600 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <div>
+                      <h4 class="text-green-800 font-semibold">Você já está matriculado!</h4>
+                      <p class="text-green-700 text-sm">Acesse o curso quando quiser.</p>
+                    </div>
+                  </div>
+                </div>
+                <%= link_to aluno_course_path(@course), 
+                    class: "w-full bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-300 flex items-center justify-center" do %>
+                  <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Acessar Curso
+                <% end %>
+              <% else %>
+                <%= link_to new_course_purchase_path(@course), 
+                    class: "w-full bg-green-600 text-white px-6 py-4 rounded-lg font-semibold hover:bg-green-700 transition-colors duration-300 flex items-center justify-center text-lg shadow-lg" do %>
+                  <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                  Comprar por R$ <%= @course.price.round(2) %>
+                <% end %>
+              <% end %>
+            <% else %>
+              <%= link_to new_user_session_path, 
+                  class: "w-full bg-indigo-600 text-white px-6 py-4 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-300 flex items-center justify-center text-lg" do %>
+                <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                </svg>
+                Faça Login para Comprar
+              <% end %>
+            <% end %>
+            
+            <!-- Affiliate Link Button -->
+            <% if user_signed_in? && current_user.has_role?(:afiliado) %>
+              <div class="mt-4">
+                <% affiliate_link = course_url(@course, aff: current_user.affiliate&.code) %>
+                <%= link_to affiliate_link,
+                    class: "w-full bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors duration-300 flex items-center justify-center" do %>
+                  <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                  </svg>
+                  Gerar Link de Afiliado
+                <% end %>
+                <p class="text-xs text-gray-600 mt-2 break-all">Link: <%= affiliate_link %></p>
+              </div>
+            <% end %>
+          </div>
+          
+          <!-- Coupon Input -->
+          <div class="border-t border-gray-200 p-6">
+            <h4 class="font-semibold text-gray-900 mb-3">Cupom de Desconto</h4>
+            <div class="flex space-x-2">
+              <input type="text" id="course_show_coupon_code"
+                     placeholder="Digite o código do cupom"
+                     class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm">
+              <button type="button" id="course_show_apply_coupon_btn"
+                      class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors text-sm font-medium">
+                Aplicar
+              </button>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">O desconto será aplicado na página de compra.</p>
+          </div>
+        </div>
+
+        <!-- Course Features -->
+        <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+          <h3 class="font-semibold text-gray-900 mb-4">O que você vai receber:</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <span class="text-gray-700">Acesso vitalício ao conteúdo</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <span class="text-gray-700">Materiais de apoio e downloads</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <span class="text-gray-700">Certificado de conclusão</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <span class="text-gray-700">Suporte do instrutor</span>
+            </li>
+            <li class="flex items-start">
+              <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+              </svg>
+              <span class="text-gray-700">Acesso em todos os dispositivos</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Stats -->
+        <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-100">
+          <h3 class="font-semibold text-gray-900 mb-4">Estatísticas do Curso</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between">
+              <span class="text-gray-600">Alunos matriculados</span>
+              <span class="font-semibold text-gray-900"><%= @course.enrollments.count %></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Duração estimada</span>
+              <span class="font-semibold text-gray-900"><%= @course.lessons.count * 15 %> min</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Nível</span>
+              <span class="font-semibold text-gray-900">Iniciante</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Idioma</span>
+              <span class="font-semibold text-gray-900">Português</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const btn = document.getElementById('course_show_apply_coupon_btn');
+    const input = document.getElementById('course_show_coupon_code');
+    if (btn && input) {
+      btn.addEventListener('click', function() {
+        const code = input.value.trim();
+        if (!code) {
+          alert('Por favor, digite um código de cupom');
+          return;
+        }
+        const url = '<%= new_course_purchase_path(@course) %>?coupon_code=' + encodeURIComponent(code);
+        window.location.href = url;
+      });
+    }
+  });
+</script>

@@ -1,0 +1,121 @@
+<div class="max-w-4xl mx-auto">
+  <div class="mb-6">
+    <%= link_to "← Voltar para Saques", instructor_withdrawals_path, 
+        class: "text-blue-600 hover:text-blue-800" %>
+  </div>
+  
+  <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+    <div class="px-6 py-4 bg-gray-50 border-b border-gray-200">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-semibold text-gray-900">Detalhes do Saque</h2>
+        <div class="flex items-center space-x-2">
+          <% if @withdrawal.pending? %>
+            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+              Pendente
+            </span>
+          <% elsif @withdrawal.approved? %>
+            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+              Aprovado
+            </span>
+          <% elsif @withdrawal.rejected? %>
+            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+              Rejeitado
+            </span>
+          <% else %>
+            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+              Processado
+            </span>
+          <% end %>
+        </div>
+      </div>
+    </div>
+    
+    <div class="p-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Affiliate Information -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-medium text-gray-900">Informações do Afiliado</h3>
+          <div class="bg-gray-50 rounded-lg p-4">
+            <div class="space-y-2">
+              <div>
+                <span class="text-sm font-medium text-gray-700">Nome:</span>
+                <span class="text-sm text-gray-900 ml-2"><%= @withdrawal.affiliate.user.name %></span>
+              </div>
+              <div>
+                <span class="text-sm font-medium text-gray-700">Código:</span>
+                <span class="text-sm text-gray-900 ml-2"><%= @withdrawal.affiliate.code %></span>
+              </div>
+              <div>
+                <span class="text-sm font-medium text-gray-700">Saldo Atual:</span>
+                <span class="text-sm text-gray-900 ml-2">R$ <%= @withdrawal.affiliate.balance.round(2) %></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Withdrawal Information -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-medium text-gray-900">Informações do Saque</h3>
+          <div class="bg-gray-50 rounded-lg p-4">
+            <div class="space-y-2">
+              <div>
+                <span class="text-sm font-medium text-gray-700">Valor Solicitado:</span>
+                <span class="text-sm text-gray-900 ml-2">R$ <%= @withdrawal.amount.round(2) %></span>
+              </div>
+              <div>
+                <span class="text-sm font-medium text-gray-700">Data da Solicitação:</span>
+                <span class="text-sm text-gray-900 ml-2"><%= @withdrawal.created_at.strftime("%d/%m/%Y %H:%M") %></span>
+              </div>
+              <% if @withdrawal.processed_at %>
+                <div>
+                  <span class="text-sm font-medium text-gray-700">Processado em:</span>
+                  <span class="text-sm text-gray-900 ml-2"><%= @withdrawal.processed_at.strftime("%d/%m/%Y %H:%M") %></span>
+                </div>
+              <% end %>
+              <% if @withdrawal.processed_by %>
+                <div>
+                  <span class="text-sm font-medium text-gray-700">Processado por:</span>
+                  <span class="text-sm text-gray-900 ml-2"><%= @withdrawal.processed_by.name %></span>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Notes -->
+      <% if @withdrawal.notes.present? %>
+        <div class="mt-6">
+          <h3 class="text-lg font-medium text-gray-900 mb-2">Observações</h3>
+          <div class="bg-blue-50 rounded-lg p-4">
+            <p class="text-sm text-gray-700"><%= @withdrawal.notes %></p>
+          </div>
+        </div>
+      <% end %>
+      
+      <!-- Actions -->
+      <% if @withdrawal.pending? %>
+        <div class="mt-6 border-t pt-6">
+          <h3 class="text-lg font-medium text-gray-900 mb-4">Ações</h3>
+          <div class="flex space-x-4">
+            <%= form_with(url: approve_instructor_withdrawal_path(@withdrawal), method: :patch, local: true, 
+                class: "inline-flex") do |form| %>
+              <%= form.hidden_field :notes, value: "" %>
+              <%= form.submit "Aprovar Saque", 
+                  class: "bg-green-600 text-white px-6 py-3 rounded-md hover:bg-green-700 font-medium" %>
+            <% end %>
+            
+            <%= form_with(url: reject_instructor_withdrawal_path(@withdrawal), method: :patch, local: true, 
+                class: "inline-flex") do |form| %>
+              <%= form.text_field :notes, 
+                  class: "px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm mr-2",
+                  placeholder: "Motivo da rejeição (opcional)" %>
+              <%= form.submit "Rejeitar Saque", 
+                  class: "bg-red-600 text-white px-6 py-3 rounded-md hover:bg-red-700 font-medium" %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

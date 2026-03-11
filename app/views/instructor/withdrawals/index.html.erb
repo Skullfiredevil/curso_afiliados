@@ -1,0 +1,141 @@
+<div class="max-w-7xl mx-auto">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Saques dos Meus Afiliados</h1>
+    <p class="text-gray-600 mt-2">Gerencie saques dos afiliados sob sua responsabilidade</p>
+  </div>
+  
+  <!-- Statistics Overview -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="p-3 bg-yellow-500 rounded-full">
+          <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3v-4l-3 3m6-3v4l-3 3m-9-6h2a2 2 0 012 2v10a2 2 0 012 2h2a2 2 0 012-2V6a2 2 0 00-2-2h2z" />
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">Pendentes</p>
+          <p class="text-2xl font-bold text-gray-900"><%= @pending_count %></p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="p-3 bg-green-500 rounded-full">
+          <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">Aprovados</p>
+          <p class="text-2xl font-bold text-gray-900"><%= @approved_count %></p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center">
+        <div class="p-3 bg-red-500 rounded-full">
+          <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">Rejeitados</p>
+          <p class="text-2xl font-bold text-gray-900"><%= @rejected_count %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Withdrawals Table -->
+  <div class="bg-white shadow-lg rounded-lg">
+    <div class="px-6 py-4 border-b border-gray-200">
+      <h2 class="text-xl font-semibold text-gray-900">Solicitações de Saque</h2>
+    </div>
+    
+    <% if @withdrawals.any? %>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Afiliado</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Valor</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+            <% @withdrawals.each do |withdrawal| %>
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <div class="flex items-center">
+                    <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-xs">
+                      <%= withdrawal.affiliate.user.name.first %>
+                    </div>
+                    <div class="ml-3">
+                      <div class="text-sm font-medium text-gray-900"><%= withdrawal.affiliate.user.name %></div>
+                      <div class="text-sm text-gray-500">Código: <%= withdrawal.affiliate.code %></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <%= withdrawal.created_at.strftime("%d/%m/%Y %H:%M") %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                  R$ <%= withdrawal.amount.round(2) %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <% if withdrawal.pending? %>
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                      Pendente
+                    </span>
+                  <% elsif withdrawal.approved? %>
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                      Aprovado
+                    </span>
+                  <% elsif withdrawal.rejected? %>
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">
+                      Rejeitado
+                    </span>
+                  <% else %>
+                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
+                      Processado
+                    </span>
+                  <% end %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <div class="flex space-x-2">
+                    <%= link_to "Ver", instructor_withdrawal_path(withdrawal), 
+                        class: "text-blue-600 hover:text-blue-900" %>
+                    
+                    <% if withdrawal.pending? %>
+                      <%= link_to "Aprovar", approve_instructor_withdrawal_path(withdrawal), 
+                          method: :patch,
+                          class: "text-green-600 hover:text-green-900" %>
+                      <%= link_to "Rejeitar", reject_instructor_withdrawal_path(withdrawal), 
+                          method: :patch,
+                          class: "text-red-600 hover:text-red-900" %>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="text-center py-12">
+        <div class="text-gray-400 mb-4">
+          <svg class="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h2m-2 4h2a2 2 0 012 2v6a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-medium text-gray-900 mb-2">Nenhuma solicitação de saque</h3>
+        <p class="text-gray-500">Nenhuma solicitação de saque encontrada.</p>
+      </div>
+    <% end %>
+  </div>
+</div>

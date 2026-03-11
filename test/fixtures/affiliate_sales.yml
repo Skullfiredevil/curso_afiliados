@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  affiliate: one
+  course: one
+  enrollment: one
+  commission: 9.99
+
+two:
+  affiliate: two
+  course: two
+  enrollment: two
+  commission: 9.99
