@@ -18,8 +18,8 @@ class Admin::UsersController < ApplicationController
   def show
     @user_roles = @user.roles
     @user_balance = @user.balance
-    @user_enrollments = @user.enrollments.includes(:course).recent.limit(10)
-    @user_transactions = @user.transactions.includes(:course).recent.limit(10)
+    @user_enrollments = @user.enrollments.includes(:course).order(created_at: :desc).limit(10)
+    @user_transactions = @user.transactions.includes(:course).order(created_at: :desc).limit(10)
   end
   
   def edit
