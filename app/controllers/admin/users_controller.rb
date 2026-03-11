@@ -4,9 +4,15 @@ class Admin::UsersController < ApplicationController
   before_action :set_user, only: [:show, :edit, :update, :destroy]
   
   def index
-    @users = User.includes(:roles).order(created_at: :desc)
-    @q = @users.ransack(params[:q])
-    @paginated_users = @q.result(distinct: true).page(params[:page]).per(20)
+    @users = User.joins(:roles).includes(:roles).order(created_at: :desc)
+
+    if params[:q].present?
+      query = "%#{params[:q]}%"
+      @users = @users.where("users.name ILIKE :q OR users.email ILIKE :q OR roles.name ILIKE :q", q: query)
+    end
+
+    @users = @users.distinct
+    @paginated_users = @users.respond_to?(:page) ? @users.page(params[:page]).per(20) : @users
   end
   
   def show

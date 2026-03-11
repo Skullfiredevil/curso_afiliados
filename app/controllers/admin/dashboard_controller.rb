@@ -20,6 +20,7 @@ class Admin::DashboardController < ApplicationController
     @recent_users = User.order(created_at: :desc).limit(10)
     @recent_enrollments = Enrollment.includes(:user, :course).order(created_at: :desc).limit(10)
     @recent_transactions = Transaction.includes(:user, :course).order(created_at: :desc).limit(10)
+    @recent_withdrawals = Withdrawal.includes(:affiliate).order(created_at: :desc).limit(10)
     
     # System Health
     @pending_withdrawals = Withdrawal.pending.count

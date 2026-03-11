@@ -85,20 +85,6 @@ test:
 # for a full overview on how database connection configuration can be specified.
 #
 production:
-  primary: &primary_production
-    <<: *default
-    database: curso_afiliados_production
-    username: curso_afiliados
-    password: <%= ENV["CURSO_AFILIADOS_DATABASE_PASSWORD"] %>
-  cache:
-    <<: *primary_production
-    database: curso_afiliados_production_cache
-    migrations_paths: db/cache_migrate
-  queue:
-    <<: *primary_production
-    database: curso_afiliados_production_queue
-    migrations_paths: db/queue_migrate
-  cable:
-    <<: *primary_production
-    database: curso_afiliados_production_cable
-    migrations_paths: db/cable_migrate
+  adapter: sqlite3
+  database: db/production.sqlite3
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5) %>
