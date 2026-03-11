@@ -17,9 +17,9 @@ class Admin::DashboardController < ApplicationController
     @average_course_price = Course.average(:price)&.round(2) || 0
     
     # Recent Activity
-    @recent_users = User.recent.limit(10)
-    @recent_enrollments = Enrollment.includes(:user, :course).recent.limit(10)
-    @recent_transactions = Transaction.includes(:user, :course).recent.limit(10)
+    @recent_users = User.order(created_at: :desc).limit(10)
+    @recent_enrollments = Enrollment.includes(:user, :course).order(created_at: :desc).limit(10)
+    @recent_transactions = Transaction.includes(:user, :course).order(created_at: :desc).limit(10)
     
     # System Health
     @pending_withdrawals = Withdrawal.pending.count
