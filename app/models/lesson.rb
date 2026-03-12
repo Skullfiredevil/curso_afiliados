@@ -13,7 +13,7 @@ class Lesson < ApplicationRecord
   validates :course_module, presence: true
   validate :attachment_must_be_txt
   
-  scope :ordered, -> { order(:position) }
+  scope :ordered, -> { order('lessons.position ASC') }
   scope :preview, -> { where(is_preview: true) }
   
   def course
@@ -41,7 +41,9 @@ class Lesson < ApplicationRecord
     lesson_idx = course_module.lessons.order(:position).pluck(:id).index(id)
 
     generated = begin
-      LessonContentGenerator.generate_lesson_content(course_idx, module_idx, lesson_idx)
+      if [course_idx, module_idx, lesson_idx].all?
+        LessonContentGenerator.generate_lesson_content(course_idx, module_idx, lesson_idx)
+      end
     rescue StandardError
       nil
     end
