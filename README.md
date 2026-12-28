@@ -1,3 +1,7 @@
+> 🎬 **Built for a YuriDev video** — this app was created by [Skully (@skullfiredevil)](https://github.com/Skullfiredevil) as the third developer in YuriDev's "1 Hacker vs 4 Vibecoders" challenge, where a hacker and four developers each built a project under pressure. This was Skully's entry: a complete online-course platform with affiliate system, multi-role access (student / instructor / affiliate / admin), payments, coupons and withdrawals — Ruby on Rails 7.2 + PostgreSQL + Tailwind + Hotwire.
+>
+> 📺 YuriDev: https://www.youtube.com/@yurirdev
+
 # Curso Afiliados - Plataforma de Cursos Online
 
 Uma plataforma completa de cursos online com sistema de afiliados, gerenciamento de conteúdo, e múltiplos papéis de usuário.
